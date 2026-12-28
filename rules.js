@@ -71,6 +71,11 @@
       patterns: [/\b(?:latest|recent(?:ly)?|just (?:announced|released|confirmed|banned|approved)|today|yesterday|tonight|breaking|coming soon|(?:this|last|next) (?:week|month|year)|last night|new (?:study|studies|research|report|evidence|law|laws|rules?))\b/i]
     },
     {
+      id: 'sensational', label: 'Sensational wording', weight: 1,
+      ask: 'What facts and sources support this claim apart from the dramatic wording?',
+      patterns: [/\b(?:you (?:won't|will not) believe|the shocking truth|doctors hate this)\b/i]
+    },
+    {
       id: 'pressure', label: 'Pressure to share', weight: 0,
       ask: 'This pushes you to pass it on. Check it first.',
       patterns: [/\b(?:share (?:this|it|now|before|widely)|forward this|pass (?:it|this) on|spread the word|repost|retweet|before (?:it gets|it's|it is|they) (?:deleted?|removed?|taken down|take it down)|(?:don't|do not) want you to (?:know|see)|media (?:won't|will not) (?:tell|show|report))\b/i]

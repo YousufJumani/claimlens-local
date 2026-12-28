@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { findFlags, RULES } = require('../engine.js');
+const { findFlags, extractClaims, claimStatus, RULES } = require('../engine.js');
 
 // For each rule: sentences that should show the sign, and sentences that should not.
 const CASES = {
@@ -32,6 +32,10 @@ const CASES = {
     yes: ['The latest rules are strict', 'It was announced yesterday', 'A new study was published'],
     no: ['It opened in 2019', 'She bought new shoes']
   },
+  sensational: {
+    yes: ["You won't believe what the park found", 'YOU WON’T BELIEVE how the garden changed', 'You will not believe this discovery', 'The shocking truth about the old bridge', 'Doctors hate this simple trick'],
+    no: ['A shocked witness described the fire', 'The doctor was shocked by the result', 'Doctors hate delayed paperwork', 'The truth emerged during the hearing', "I won't believe the rumor without evidence"]
+  },
   pressure: {
     yes: ['Share this with your family', 'Read it before it gets deleted', "They don't want you to know", 'They don’t want you to know'],
     no: ['The shop is in Paris', 'They share a house']
@@ -47,3 +51,11 @@ for (const rule of RULES) {
     for (const text of cases.no) assert.ok(!findFlags(text).includes(rule.id), `should not flag: ${text}`);
   });
 }
+
+test('sensational wording asks for evidence rather than deciding truth', () => {
+  const rule = RULES.find(rule => rule.id === 'sensational');
+  assert.ok(rule && rule.label && rule.ask && rule.weight > 0);
+  const { claims } = extractClaims('The shocking truth about the old bridge.');
+  assert.deepEqual(claims[0].flags, ['sensational']);
+  assert.equal(claimStatus(claims[0]).status, 'UNVERIFIED');
+});
